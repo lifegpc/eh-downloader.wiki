@@ -31,6 +31,7 @@
 |`secure`|`boolean`|是|设置Cookie的`secure`属性，默认为`false`(`0`)|
 
 * 返回新的Token信息。（[返回类型](https://docland.lifegpc.com/https://raw.githubusercontent.com/lifegpc/eh-downloader/004942ab22e57b6edfcc8cab44c617e921c6f02b/db.ts/~/Token)）
+* 该接口无需鉴权。
 ### 如何生成经过处理的密码
 ```js
 import pbkdf2Hmac from "pbkdf2-hmac";
