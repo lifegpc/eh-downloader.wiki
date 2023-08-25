@@ -41,3 +41,13 @@ const p = new Uint8Array(await pbkdf2Hmac(password, "eh-downloader-salt", 210000
 // 经过处理的密码
 const p2 = new Uint8Array(await pbkdf2Hmac(p, t.toString(), 1000, 64, "SHA-512"));
 ```
+## 获取Token信息
+`GET /api/token`
+|参数名字|参数类型|可选|描述|
+|:-:|:-:|:-:|:-:|
+|`token`|`string`|否|Token|
+## 删除Token（退出登录）
+`DELETE /api/token`
+|参数名字|参数类型|可选|描述|
+|:-:|:-:|:-:|:-:|
+|`token`|`string`|否|Token|
