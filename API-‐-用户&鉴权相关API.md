@@ -18,3 +18,26 @@
 |`permissions`|`int`([UserPermission](https://docland.lifegpc.com/https://raw.githubusercontent.com/lifegpc/eh-downloader/004942ab22e57b6edfcc8cab44c617e921c6f02b/db.ts/~/UserPermission))|是|用户权限，非管理员默认为无(`0`)，管理员强制为全部|
 
 * 返回值为用户ID
+# 鉴权相关接口
+## 新建Token（用户登录）
+`PUT /api/token`
+|参数名字|参数类型|可选|描述|
+|:-:|:-:|:-:|:-:|
+|`username`|`string`|否|用户名|
+|`password`|`string`|否|base64编码的经过处理的密码|
+|`t`|`int`|否|当前的时间戳，单位为ms|
+|`set_cookie`|`boolean`|是|是否使用`Set-Cookie`设置Cookie，默认为`false`(`0`)|
+|`http_only`|`boolean`|是|设置Cookie的`httpOnly`属性，默认为`true`(`1`)|
+|`secure`|`boolean`|是|设置Cookie的`secure`属性，默认为`false`(`0`)|
+
+* 返回新的Token信息。（[返回类型](https://docland.lifegpc.com/https://raw.githubusercontent.com/lifegpc/eh-downloader/004942ab22e57b6edfcc8cab44c617e921c6f02b/db.ts/~/Token)）
+### 如何生成经过处理的密码
+```js
+import pbkdf2Hmac from "pbkdf2-hmac";
+const password = "PASSWORD";
+// 当前的时间戳，需要包含在请求中
+const t = (new Date()).getTime();
+const p = new Uint8Array(await pbkdf2Hmac(password, "eh-downloader-salt", 210000, 64, "SHA-512"));
+// 经过处理的密码
+const p2 = new Uint8Array(await pbkdf2Hmac(p, t.toString(), 1000, 64, "SHA-512"));
+```
