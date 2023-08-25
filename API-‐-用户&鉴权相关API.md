@@ -51,3 +51,11 @@ const p2 = new Uint8Array(await pbkdf2Hmac(p, t.toString(), 1000, 64, "SHA-512")
 |参数名字|参数类型|可选|描述|
 |:-:|:-:|:-:|:-:|
 |`token`|`string`|否|Token|
+# 鉴权方式
+例如token为`1234`
+```shell
+# 通过Cookie鉴权
+curl "$hostname/api/user" -H "Cookie: token=1234"
+# 通过HTTP自定义头部鉴权
+curl "$hostname/api/user" -H "X-Token: 1234"
+```
