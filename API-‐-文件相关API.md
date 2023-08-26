@@ -36,3 +36,18 @@
 * `excludes` 仅当 `gid` 指定时有效。
 * 优先级为 `token` > `gid` > `tokens`。
 * 该接口接受JSON数据，需要将`Content-Type`设为`application/json`。
+# 缩略图相关API
+## 获取缩略图
+`GET /api/thumbnail/[id]`
+|参数名字|参数类型|可选|描述|
+|:-:|:-:|:-:|:-:|
+|`[id]`|`int`|否|文件ID|
+|`max`|`int`|是|最大一边的像素，默认为`1200`|
+|`width`|`int`|是|宽度|
+|`height`|`int`|是|高度|
+|`quality`|`int`|是|图片质量，默认为`1`|
+|`force`|`boolean`|是|是否在指定大小大于原图时强制生成缩略图，默认为`false`(`0`)|
+
+* 如果`force`为`false`，当原图的大小小于指定大小时，会重定向至原图。
+* `width` 或 `height` 指定时，`max` 将会被忽略。
+* `width` 和 `height` 只有其一指定时，将根据图片比例确定另一边长度。
