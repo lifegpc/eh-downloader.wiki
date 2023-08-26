@@ -31,8 +31,8 @@
 |`gid`|`int`|是|从画廊ID确定要覆盖的页面|
 |`is_nsfw`|`boolean`|否|图片是否NSFW|
 |`is_ad`|`boolean`|否|图片是否为广告|
-|`tokens`|`string`|是|以`,`分隔的多个页面token|
-|`excludes`|`string`|是|以`,`分隔的多个需要排除的页面token|
+|`tokens`|`string`(JSON为`string[]`)|是|以`,`分隔的多个页面token|
+|`excludes`|`string`(JSON为`string[]`)|是|以`,`分隔的多个需要排除的页面token|
 * `excludes` 仅当 `gid` 指定时有效。
 * 优先级为 `token` > `gid` > `tokens`。
 * 该接口接受JSON数据，需要将`Content-Type`设为`application/json`。
