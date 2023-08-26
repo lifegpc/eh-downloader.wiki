@@ -34,7 +34,7 @@
 |`tokens`|`string`(JSON为`string[]`)|是|以`,`分隔的多个页面token|
 |`excludes`|`string`(JSON为`string[]`)|是|以`,`分隔的多个需要排除的页面token|
 * `excludes` 仅当 `gid` 指定时有效。
-* 优先级为 `token` > `gid` > `tokens`。
+* 优先级为 `token` > `gid` > `tokens`，如都未指定，将返回错误。
 * 该接口接受JSON数据，需要将`Content-Type`设为`application/json`。
 # 缩略图相关API
 ## 获取缩略图
