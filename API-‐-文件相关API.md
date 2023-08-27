@@ -47,7 +47,12 @@
 |`height`|`int`|是|高度|
 |`quality`|`int`|是|图片质量，默认为`1`|
 |`force`|`boolean`|是|是否在指定大小大于原图时强制生成缩略图，默认为`false`(`0`)|
+|`method`|`"cover" \| "contain" \| "fill" \| null`|是|指定缩放的方法|
+|`align`|`"left" \| "top" \| "center" \| "right" \| "bottom" \| null`|是|缩放时的位置，默认为`left / top`|
 
 * 如果`force`为`false`，当原图的大小小于指定大小时，会重定向至原图。
 * `width` 或 `height` 指定时，`max` 将会被忽略。
 * `width` 和 `height` 只有其一指定时，将根据图片比例确定另一边长度。
+* `method` 仅当 `width` 和 `height` 同时指定时有效，如FFMPEG API未启用，将直接忽略。
+* `align` 仅当 `method` 为 `cover` 和 `contain` 时生效。
+* `cover` 会移除多余的部分，`contain` 会缩小大小以容纳整张图片。
