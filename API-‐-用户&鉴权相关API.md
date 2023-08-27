@@ -46,12 +46,14 @@ const p2 = new Uint8Array(await pbkdf2Hmac(p, t.toString(), 1000, 64, "SHA-512")
 `GET /api/token`
 |参数名字|参数类型|可选|描述|
 |:-:|:-:|:-:|:-:|
-|`token`|`string`|否|Token|
+|`token`|`string`|是|Token|
+* 若未指定，将使用鉴权使用的token。
 ## 删除Token（退出登录）
 `DELETE /api/token`
 |参数名字|参数类型|可选|描述|
 |:-:|:-:|:-:|:-:|
-|`token`|`string`|否|Token|
+|`token`|`string`|是|Token|
+* 若未指定，将使用鉴权使用的token。
 # 鉴权方式
 例如token为`1234`
 ```shell
