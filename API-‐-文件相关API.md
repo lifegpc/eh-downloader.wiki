@@ -23,6 +23,19 @@
 |参数名字|参数类型|可选|描述|
 |:-:|:-:|:-:|:-:|
 |`[token]`/`token`|`string`|否|页面token|
+## 更新页面元数据
+`POST /api/filemeta`
+|参数名字|参数类型|可选|描述|
+|:-:|:-:|:-:|:-:|
+|`token`|`string`|是|页面token|
+|`gid`|`int`|是|从画廊ID确定要覆盖的页面|
+|`is_nsfw`|`boolean`|是|图片是否NSFW|
+|`is_ad`|`boolean`|是|图片是否为广告|
+|`tokens`|`string`(JSON为`string[]`)|是|以`,`分隔的多个页面token|
+|`excludes`|`string`(JSON为`string[]`)|是|以`,`分隔的多个需要排除的页面token|
+* `excludes` 仅当 `gid` 指定时有效。
+* 优先级为 `token` > `gid` > `tokens`，如都未指定，将返回错误。
+* 该接口接受JSON数据，需要将`Content-Type`设为`application/json`。
 ## 覆盖页面元数据
 `PUT /api/filemeta`
 |参数名字|参数类型|可选|描述|
