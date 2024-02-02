@@ -29,8 +29,12 @@
 |`set_cookie`|`boolean`|是|是否使用`Set-Cookie`设置Cookie，默认为`false`(`0`)|
 |`http_only`|`boolean`|是|设置Cookie的`httpOnly`属性，默认为`true`(`1`)|
 |`secure`|`boolean`|是|设置Cookie的`secure`属性，默认为`false`(`0`)|
+|`client`|`string`|是|客户端名字|
+|`device`|`string`|是|设备名称，浏览器可使用浏览器名称和版本号|
+|`client_version`|`string`|是|客户端版本号|
+|`client_platform`|`string`|是|客户端平台，例如`web`, `android`, `ios`, `windows`, `linux`, `macos`等。|
 
-* 返回新的Token信息。（[返回类型](https://docland.lifegpc.com/https://raw.githubusercontent.com/lifegpc/eh-downloader/004942ab22e57b6edfcc8cab44c617e921c6f02b/db.ts/~/Token)）
+* 返回新的Token信息。（[返回类型](https://docland.lifegpc.com/https://raw.githubusercontent.com/lifegpc/eh-downloader/80ad61f3e55c0690d05a20c1e419e1d244a61615/db.ts/~/Token)）
 * 该接口无需鉴权。
 ### 如何生成经过处理的密码
 ```js
